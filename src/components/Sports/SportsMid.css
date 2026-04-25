@@ -1,0 +1,116 @@
+.ai-solutions-container {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+  background: #111927;
+}
+
+.sportsmid-subtitle {
+  font-size: 14px;
+  color: #cbcbcb;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.sportsmid-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.sportsmid-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.sportsmid-features {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 250px;
+}
+
+.sportsmid-feature {
+  text-align: left;
+}
+
+.sportsmid-feature .icon {
+  font-size: 24px;
+  color: #7f1d1d;
+  margin-bottom: 10px;
+}
+
+.sportsmid-feature h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: rgb(255, 255, 255);
+}
+
+.sportsmid-feature p {
+  font-size: 14px;
+  color: #e2e2e2;
+  letter-spacing: 1px;
+}
+
+.phone-mockup img {
+  height: auto;
+}
+
+.mobile-sportimg {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .mobile-sportimg {
+    display: block;
+  }
+  .phone-mockup img {
+    display: none;
+  }
+}
+
+@media (max-width: 550px) {
+  .mobile-sportimg img {
+    max-height: 230px;
+  }
+  .sportsmid-content {
+    gap: 10px;
+  }
+  .ai-solutions-container {
+    padding: 30px 15px;
+    margin-bottom: 3rem;
+  }
+  .sportsmid-title {
+    font-size: 22px;
+  }
+  .sportsmid-feature h3{
+    font-size: 16px;
+  }
+  .sportsmid-feature p{
+    font-size: 12px;
+  }
+}
+@media (max-width:400px) {
+   .sportsmid-content{
+    flex-direction: column;
+    margin-top: 12px;
+   }
+   .sportsmid-title {
+    font-size: 18px;
+  }
+  .sportsmid-subtitle{
+    font-size: 12px;
+  }
+  .sportsmid-features{
+    max-width: 300px;
+  }
+ 
+}

@@ -1,0 +1,183 @@
+.waveBox-article {
+  --a: 2em; /* wave amplitude */
+  --p: 0;
+  --perc-p: calc(var(--p) * 100%);
+  position: relative;
+  justify-self: center;
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  width: 100%;
+  background: color-mix(in srgb, #023047 var(--perc-p), #a14242);
+  color: color-mix(in srgb, #ededed var(--perc-p), #023047);
+  font: 300 clamp(0.625em, 2vw, 1.25em) oswald, sans-serif;
+  overflow: hidden; /* to clip the waves */
+  padding: calc(2 * var(--a)) 1rem; /* space for waves on top & bottom */
+  background-color: #050619;
+  /* top and bottom wave shapes */
+}
+
+.waveBox-article::before,
+.waveBox-article::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  background-color: #0e1825;
+  clip-path: polygon(
+    0% 32px,
+    5% 41.889px,
+    10% 50.809px,
+    15% 57.889px,
+    20% 62.434px,
+    25% 64px,
+    30% 62.434px,
+    35% 57.889px,
+    40% 50.809px,
+    45% 41.889px,
+    50% 32px,
+    55% 22.111px,
+    60% 13.191px,
+    65% 6.111px,
+    70% 1.566px,
+    75% 0px,
+    80% 1.566px,
+    85% 6.111px,
+    90% 13.191px,
+    95% 22.111px,
+    100% 32px,
+    100% 100%,
+    0% 100%
+  );
+  z-index: 2;
+}
+
+.waveBox-article::before {
+  top: 0;
+  /* flip vertically, wave runs left to right */
+  transform: rotateX(180deg);
+}
+
+.waveBox-article::after {
+  bottom: 0;
+  /* flip horizontally for bottom wave - wave runs right to left */
+  transform: scaleX(-1);
+}
+
+/* Section and aside styling */
+
+.waveBox-section,
+.waveBox-aside {
+  display: grid;
+  grid-gap: 0.5em;
+  margin: calc(var(--p) * -1 * var(--a)) 0 0;
+  padding: 0.5em;
+}
+.waveBox-analysis{
+    display: flex;
+    gap: 3rem;
+}
+
+.wave-box-btn{
+    max-height: 45px;
+}
+.waveBox-section {
+  flex: 1 1 50%;
+  order: 2;
+  color: white;
+}
+
+.waveBox-heading {
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+  margin-bottom: 0.5em;
+  font-size: 22px;
+  /* color: #0e1825 !important; */
+  font-weight: 500;
+}
+
+.waveBox-paragraph {
+  color: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.waveBox-link {
+ 
+  text-decoration: none;
+  transition: box-shadow 0.3s ease;
+  border-radius: 0.3rem;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.waveBox-link:focus {
+  outline: none;
+}
+
+.waveBox-link:is(:hover, :focus) {
+  box-shadow: 2px 2px 6px rgba(142, 202, 230, 0.8);
+}
+
+.waveBox-aside {
+  order: calc(2 * var(--p) + 1);
+  place-content: center;
+  color: color-mix(in srgb, #fd9e02 var(--perc-p), #7d4600);
+  font-family: exo, sans-serif;
+  min-width: 120px;
+}
+
+.waveBox-item {
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.waveBox-item span {
+  font-size: 2em ;
+  font-weight: 700;
+  color: #da0000;
+}
+
+
+
+@media (max-width:1000px) {
+    .waveBox-image{
+        display: none;
+    }
+}
+@media (max-width:780px) {
+    .waveBox-image{
+        display: block;
+    }
+    .waveBox-article  img{
+      display: none;
+    }
+    .waveBox-article{
+        min-height: 60vh;
+    }
+
+}
+
+@media (max-width:550px) {
+    .waveBox-image{
+        display: none;
+    }
+    .waveBox-article{
+        align-items: center;
+        justify-content: center;
+    }
+    .waveBox-section{
+       gap: 1rem;
+    }
+}
+@media (max-width:450px) {
+    .waveBox-item span{
+        font-size: 23px;
+    }
+    .waveBox-paragraph{
+        font-size: 22px;
+    }
+}

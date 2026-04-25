@@ -1,0 +1,142 @@
+/* Sidebar Overlay */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Dark transparent background */
+    z-index: 99;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+}
+
+/* Show Overlay When Sidebar is Open */
+.sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Sidebar Container */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: linear-gradient(0deg, #7F1D1D 0%, #1F2937 100%);
+    padding: 20px 10px;
+    z-index:9999;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 2px 0px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Sidebar Open Animation */
+.sidebar.open {
+    transform: translateX(0);
+    animation: slideIn 0.4s ease-in-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Sidebar Close Animation */
+.sidebar.close {
+    transform: translateX(-100%);
+    animation: slideOut 0.4s ease-in-out;
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* Sidebar Header (Logo & Close Button) */
+.logo-closebtn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.logo-closebtn .crossicon {
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+}
+
+.logo-closebtn .crossicon:hover {
+    transform: scale(1.2);
+}
+
+/* Sidebar List */
+.sidebar-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-items li {
+    padding: 15px 20px;
+    color: #fff;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(138, 138, 138, 0.47);
+    transition: background 0.3s, transform 0.2s ease-in-out;
+}
+
+.sidebar-items li span {
+    margin-right: 10px;
+}
+
+.sidebar-items li:hover,
+.sidebar-items li.active {
+    background-color: #ee2b47;
+    color: white;
+    transform: translateX(5px);
+}
+
+/* Toggle Button for Mobile */
+.toggle-btn {
+    position: fixed;
+    left: 10px;
+    top: 10px;
+    background: #ee2b47;
+    color: white;
+    border: none;
+    font-size: 24px;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+@media (min-width: 768px) {
+    .toggle-btn {
+        display: none;
+    }
+}

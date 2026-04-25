@@ -1,0 +1,8 @@
+.Home-container {
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .Home-preamble {
+    display: none !important;
+  }
+}

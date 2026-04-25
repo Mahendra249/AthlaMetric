@@ -1,0 +1,9 @@
+.product-detail-desc {
+  width: 100%;
+  background-color: rgb(9, 15, 27);
+}
+@media (min-width: 550px) and (max-width: 600px) {
+  .product-detail-desc {
+    margin-top: -0.5rem;
+  }
+}

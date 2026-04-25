@@ -1,0 +1,126 @@
+.slide {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.slide-overlay {
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 13, 24, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.slide-overlay h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: linear-gradient(to right, #ebf1f8, #ff3b30);
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(2px 2px 6px rgba(0, 40, 85, 0.8));
+}
+
+.slide-overlay span {
+  font-size: 1.1rem;
+  margin-top: 3px;
+  max-width: 900px;
+}
+
+.slide-overlay button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  width: 200px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background: rgba(255, 0, 0, 0.749);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.slide-overlay button:hover {
+  background: darkred;
+}
+
+.slide-images {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.zoomanimate {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  animation: slideAnimation 24s infinite;
+}
+
+.zoomanimate:nth-child(1) {
+  animation-delay: 0s;
+}
+.zoomanimate:nth-child(2) {
+  animation-delay: 4s;
+}
+.zoomanimate:nth-child(3) {
+  animation-delay: 8s;
+}
+.zoomanimate:nth-child(4) {
+  animation-delay: 16s;
+}
+
+@keyframes slideAnimation {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  33% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 550px) {
+  .slide-overlay h1 {
+    font-size: 3rem;
+  }
+}
+@media (max-width: 450px) {
+  .slide-overlay h1 {
+    font-size: 2.2rem;
+  }
+  .slide-overlay span {
+    font-size: 16px;
+  }
+  .slide-overlay button {
+    padding: 8px 18px;
+  }
+}

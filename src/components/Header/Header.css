@@ -1,0 +1,191 @@
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgb(31, 41, 55);
+  gap: 0px 25px;
+  position: absolute;
+  z-index: 10;
+  width: 100%;
+  max-width: 100%;
+  transition: background-color 0.4s ease-in-out, padding 0.4s ease-in-out,
+    transform 0.4s ease-in-out;
+}
+
+.header-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  max-width: 100%;
+  background-color: rgb(31, 41, 55);
+  transform: translateY(0);
+  animation: slideDown 0.4s ease-in-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.logo {
+  font-weight: 700;
+  color: aliceblue;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  /* Adds spacing between text */
+}
+
+.logo span {
+  font-size: 20px;
+}
+
+.animated-x {
+  color: #c10000;
+
+  font-weight: 800;
+  display: inline-block;
+  /* Ensures transform works properly */
+  animation: moveFlip 2s ease-in-out infinite;
+}
+
+@keyframes moveFlip {
+  0% {
+    transform: rotateY(0);
+  }
+
+  50% {
+    transform: rotateY(180deg);
+  }
+
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.header-items {
+  align-items: center;
+}
+
+.menuicon {
+  display: none;
+  color: white;
+}
+
+.header-items ul {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  color: #eff0f1;
+  font-weight: 600;
+}
+
+.header-items li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  position: relative;
+  font-size: 14px;
+  padding-bottom: 2px;
+  letter-spacing: 1px;
+}
+
+.header-items li span {
+  font-size: 14px;
+  display: flex;
+}
+
+.header-items li::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #eb4444;
+  transition: width 0.3s ease-in-out;
+}
+
+.header-items li:hover::after {
+  width: 100%;
+}
+
+.header-items li.active {
+  color: #eb4444;
+}
+
+.header-items li.active::after {
+  width: 100%;
+}
+
+.client-area-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.client-area-header button {
+  padding: 8px 30px;
+  background-color: #880a0a9b;
+  border: 1px solid #880a0a9b;
+  color: white;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: 0.2s all ease-in-out;
+}
+
+.client-area-header button:hover {
+  background-color: #880a0ad8;
+}
+
+@media (max-width: 800px) {
+  .menuicon {
+    display: block;
+    z-index: 9;
+  }
+
+  .menuicon svg {
+    font-size: 24px;
+  }
+
+  .header-items {
+    display: none;
+  }
+
+  .client-area-header button {
+    padding: 5px 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .logo span {
+    font-size: 18px;
+  }
+  .client-area-header button {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .logo span {
+    font-size: 16px;
+  }
+  .menuicon svg {
+    font-size: 20px;
+  }
+  .client-area-header button {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,60 @@
+/* midle css */
+.New-promo-card {
+  width: 100%;
+  padding-top: 3rem;
+  min-height: 90vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  background-color: #050619;
+  justify-content: space-evenly;
+}
+.New-promo-card .imgpick {
+  max-width: 330px;
+  border-radius: 14px;  
+  transform-origin: center;
+  transform: perspective(800px) rotateY(20deg);
+  transition: 0.6s;
+  -webkit-box-reflect: below 1px
+    linear-gradient(transparent, transparent, rgba(255, 255, 255, 0.393));
+  cursor: pointer;
+  opacity: 0.9;
+  margin-bottom: 8rem;
+}
+
+.New-promo-card img:hover {
+  scale: 1.1;
+  opacity: 1;
+  transform: perspective(800px) rotateY(-20deg);
+}
+
+@media (max-width: 720px) {
+  .New-promo-card .imgpick {
+    max-width: 400px;
+  }
+}
+@media (max-width: 520px) {
+  .New-promo-card .imgpick {
+    max-width: 350px;
+  }
+
+  .imgpick {
+    width: 300px;
+  }
+}
+@media (max-width: 380px) {
+  .New-promo-card .imgpick {
+    max-width: 280px;
+  }
+}
+
+.imgpick {
+  height: auto;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-radius: 10px;
+}
+
+.imgpick.active {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}

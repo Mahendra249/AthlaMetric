@@ -1,0 +1,192 @@
+.popup-container {
+  background: linear-gradient(135deg, #111625, #0e1422); /* Gradient background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* Stronger shadow */
+  overflow: hidden;
+  position: relative;
+  min-height: 90vh;  
+}
+.popup-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.popup-left {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.popup-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 30px; /* Increased gap for breathing room */
+  padding: 20px;
+  width: 100%;
+}
+
+.popup-image {
+  width: 40%; /* Slightly larger image area */
+  height: 350px; /* Fixed height for consistency */
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+}
+
+.popup-image-child {
+  height: 100% !important; /* Full height for carousel */
+}
+
+.popup-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensure images fit nicely */
+  border-radius: 10px;
+}
+
+.rsis-container {
+  overflow: hidden;
+}
+
+.popup-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  background-image: url("https://content.maltatoday.com.mt/ui/images/photos/screen_shot_2023-12-21_at_09.49.51.png  ");
+  border-radius: 10px;
+  position: relative;
+}
+.backoverlay-casino{
+  position: absolute;
+  width: 100%;
+  border-radius: 10px;
+  right: 0px;
+  height: 100%;
+  background-color: rgba(4, 8, 17, 0.7);
+}
+.onlycontent{
+  position: relative;
+  z-index: 2;
+}
+
+.popup-title {
+  font-size: 21px; /* Larger title */
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #ffffff;
+  text-transform: uppercase; /* Bold and impactful */
+  letter-spacing: 1px;
+}
+
+.popup-subtitle {
+  font-size: 16px;
+  color: #4ade80; /* Brighter green for emphasis */
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.popup-rating {
+  font-size: 16px;
+  color: #ffd700; /* Gold stars */
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.popup-rating span {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.popup-price {
+  font-size: 22px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #9ca3af; /* Softer gray */
+  font-size: 18px;
+}
+
+.new-price {
+  color: #ef4444; /* Vibrant red */
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.popup-description {
+  font-size: 14px;
+  color: #f5f5f5; /* Lighter gray for readability */
+  line-height: 1.6; /* Better spacing */
+  margin-bottom: 25px;
+}
+
+.popup-buy-btn {
+  background: linear-gradient(90deg, #ef4444, #f97316); /* Gradient button */
+  color: #fff;
+  padding: 8px 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 25px; /* Rounded button */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.popup-buy-btn:hover {
+  transform: translateY(-3px); /* Lift effect */
+  box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4); /* Glow effect */
+}
+
+@media (max-width: 1120px) {
+  .popup-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .popup-image {
+    width: 100%;
+    max-width: 100%;
+    height: 300px;
+  }
+  .popup-info {
+    width: 100%;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .popup-title {
+    font-size: 22px;
+  }
+  .popup-subtitle {
+    font-size: 16px;
+  }
+  .popup-rating {
+    font-size: 14px;
+  }
+  .popup-price {
+    font-size: 18px;
+  }
+  .new-price {
+    font-size: 20px;
+  }
+  .popup-description {
+    font-size: 13px;
+  }
+  .popup-buy-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}

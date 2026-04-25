@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/tg2.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Preconnect to font sources -->
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+      <!-- Non-blocking Google Fonts -->
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Quicksand:wght@300..700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        media="print"
+        onload="this.media='all'"
+      />
+
+    <!-- Inline critical CSS -->
+    <style>
+      body {
+        margin: 0;
+        font-family: "Roboto", sans-serif;
+      }
+      .header {
+        background: #000;
+        color: #fff;
+      }
+    </style>
+
+    <!-- Non-blocking app CSS -->
+    <link
+      rel="stylesheet"
+      href="./assets/index-BdYvC9QE.css"
+      media="print"
+      onload="this.media='all'"
+    />
+
+    <!-- Lazy load GTM & gtag -->
+    <!-- <script>
+      window.addEventListener("load", () => {
+        // Google Analytics (gtag)
+        const gtagScript = document.createElement("script");
+        gtagScript.src =
+          "https://www.googletagmanager.com/gtag/js?id=G-C8BN6WKQ1Y";
+        gtagScript.async = true;
+        document.head.appendChild(gtagScript);
+
+        gtagScript.onload = () => {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag("js", new Date());
+          gtag("config", "G-C8BN6WKQ1Y");
+        };
+
+        // Google Tag Manager
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l !== "dataLayer" ? "&l=" + l : "";
+          j.async = true;
+          j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(window, document, "script", "dataLayer", "GTM-5MG96FFG");
+      });
+    </script> -->
+  </head>
+
+  <body>
+    <!-- GTM noscript fallback -->
+    <noscript>
+      <!-- <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-5MG96FFG"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe> -->
+    </noscript>
+
+    <!-- Root app container -->
+    <div id="root"></div>
+
+    <!-- Main app entry -->
+    <script type="module" src="/src/main.jsx" defer></script>
+  </body>
+</html>
